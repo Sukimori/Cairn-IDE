@@ -1,0 +1,63 @@
+:root {
+  /* === Palet Utama: Gray, Pure Milk, Raspberry === */
+  /* Gray (Dasar gelap netral & rangka utama) */
+  --c-gray-950: #16171b;
+  --c-gray-900: #1e1f24;
+  --c-gray-800: #282a31;
+  --c-gray-700: #353842;
+  --c-gray-500: #6c707e;
+  --c-gray-300: #a5a9b6;
+
+  /* Pure Milk (Putih susu lembut untuk teks, ikon, & kilauan kaca) */
+  --c-milk-100: #f7f5f2;
+  --c-milk-90: rgba(247, 245, 242, 0.90);
+  --c-milk-70: rgba(247, 245, 242, 0.70);
+  --c-milk-25: rgba(247, 245, 242, 0.25);
+  --c-milk-14: rgba(247, 245, 242, 0.14);
+  --c-milk-08: rgba(247, 245, 242, 0.08);
+  --c-milk-04: rgba(247, 245, 242, 0.04);
+
+  /* Raspberry (Aksen fokus, tombol Run, tab aktif, kursor) */
+  --c-raspberry-500: #e03e6b;
+  --c-raspberry-400: #f25a84;
+  --c-raspberry-600: #b82952;
+  --c-raspberry-30: rgba(224, 62, 107, 0.30);
+  --c-raspberry-16: rgba(224, 62, 107, 0.16);
+  --c-raspberry-08: rgba(224, 62, 107, 0.08);
+
+  /* === Lapisan Liquid Glass === */
+  --glass-bg: rgba(30, 31, 36, 0.58);
+  --glass-surface-bg: rgba(22, 23, 27, 0.66);
+  --glass-inset-bg: rgba(247, 245, 242, 0.06);
+  --glass-border: rgba(247, 245, 242, 0.16);
+  --glass-border-strong: rgba(247, 245, 242, 0.32);
+  --glass-blur: blur(18px) saturate(145%);
+  --glass-blur-sm: blur(10px) saturate(125%);
+
+  /* === Bayangan & Efek Kedalaman Lensa === */
+  --shadow-glass: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --shadow-lens: 0 6px 20px rgba(0, 0, 0, 0.32),
+                 inset 0 1px 0 rgba(247, 245, 242, 0.42),
+                 inset 0 -1px 0 rgba(224, 62, 107, 0.18);
+  --shadow-accent: 0 6px 18px rgba(224, 62, 107, 0.35),
+                   inset 0 1px 0 rgba(247, 245, 242, 0.5);
+
+  /* === Tipografi === */
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-code: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+
+  /* === Dimensi Layout === */
+  --topbar-height: 52px;
+  --sidebar-width: 248px;
+  --tabbar-height: 40px;
+  --mobile-bar-height: 46px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* === Transisi Cair === */
+  --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 160ms var(--ease-liquid);
+  --t-normal: 280ms var(--ease-liquid);
+}
