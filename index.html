@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e1f24" />
+  <meta name="description" content="Cairn — Editor kode Liquid Glass berbasis web & mobile." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cairn" />
+
+  <title>Cairn — Liquid Glass IDE</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+
+  <!-- Stylesheet sesuai struktur folder -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/glass-lens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <!-- Latar cahaya lembut untuk efek Liquid Glass -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-milk"></div>
+    <div class="orb orb-raspberry"></div>
+    <div class="orb orb-gray"></div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <!-- Top Header / Title Bar -->
+    <header class="topbar glass-panel">
+      <div class="topbar-left">
+        <button id="btn-toggle-sidebar" class="icon-btn lens-btn" title="Explorer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">Cairn</span>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <button id="btn-command-palette" class="command-trigger glass-inset lens-btn">
+          <span>Cari file atau perintah...</span>
+          <kbd>Ctrl+P</kbd>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-load-folder" class="icon-btn lens-btn" title="Load Folder">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button id="btn-export-zip" class="icon-btn lens-btn" title="Ekspor ke .ZIP">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button id="btn-run-preview" class="accent-btn lens-btn" title="Jalankan Preview">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Run</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Sidebar: File Explorer -->
+      <aside id="sidebar" class="sidebar glass-panel open">
+        <div class="sidebar-header">
+          <span class="sidebar-title">EXPLORER</span>
+          <div class="sidebar-actions">
+            <button id="btn-new-file" class="icon-btn-sm" title="File Baru">+</button>
+            <button id="btn-new-folder" class="icon-btn-sm" title="Folder Baru">📁</button>
+          </div>
+        </div>
+        <div id="file-tree" class="file-tree">
+          <!-- Daftar file dirender oleh js/core/file-manager.js -->
+        </div>
+        <div class="sidebar-footer">
+          <button id="btn-import-zip" class="ghost-btn">Impor .ZIP</button>
+          <input type="file" id="input-import-zip" accept=".zip" hidden />
+          <input type="file" id="input-upload-files" multiple hidden />
+        </div>
+      </aside>
+
+      <!-- Editor Area -->
+      <section class="editor-pane">
+        <!-- Tab Bar -->
+        <div id="tabs-bar" class="tabs-bar glass-panel">
+          <!-- Tab aktif dirender oleh js/ui/tabs.js -->
+        </div>
+
+        <!-- Breadcrumbs -->
+        <div id="breadcrumbs" class="breadcrumbs">
+          <span>workspace</span> / <span class="active-crumb">index.html</span>
+        </div>
+
+        <!-- Code Editor Container -->
+        <div class="editor-container glass-surface">
+          <div id="line-numbers" class="line-numbers" aria-hidden="true">1</div>
+          <div class="code-stage">
+            <pre id="highlight-layer" class="highlight-layer" aria-hidden="true"><code id="highlight-code"></code></pre>
+            <textarea
+              id="code-input"
+              class="code-input"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+              autocorrect="off"
+              placeholder="// Mulai menulis kode di Cairn..."
+            ></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Draggable Splitter -->
+      <div id="splitter" class="splitter" role="separator" aria-orientation="vertical">
+        <div class="splitter-handle"></div>
+      </div>
+
+      <!-- Preview & Mini Console Pane -->
+      <section id="preview-pane" class="preview-pane glass-panel">
+        <div class="preview-header">
+          <span class="preview-title">Live Preview</span>
+          <div class="preview-actions">
+            <button id="btn-refresh-preview" class="icon-btn-sm" title="Refresh">↻</button>
+            <button id="btn-toggle-console" class="icon-btn-sm" title="Console">Console</button>
+            <button id="btn-close-preview" class="icon-btn-sm" title="Tutup">×</button>
+          </div>
+        </div>
+        <iframe id="preview-frame" class="preview-frame" sandbox="allow-scripts allow-modals"></iframe>
+
+        <!-- Mini Console -->
+        <div id="console-panel" class="console-panel open">
+          <div class="console-header">
+            <span>CONSOLE</span>
+            <button id="btn-clear-console" class="icon-btn-sm">Bersihkan</button>
+          </div>
+          <div id="console-output" class="console-output"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Quick-Symbol Toolbar (Khusus HP) -->
+    <nav id="mobile-symbol-bar" class="mobile-symbol-bar glass-panel lens-pill" aria-label="Pintasan Simbol">
+      <button data-insert="  ">Tab</button>
+      <button data-insert="{">{</button>
+      <button data-insert="}">}</button>
+      <button data-insert="(">(</button>
+      <button data-insert=")">)</button>
+      <button data-insert="[">[</button>
+      <button data-insert="]">]</button>
+      <button data-insert="<">&lt;</button>
+      <button data-insert=">">&gt;</button>
+      <button data-insert=";">;</button>
+      <button data-insert="=">=</button>
+      <button data-insert='"'>"</button>
+      <button data-insert="'">'</button>
+    </nav>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div id="command-palette" class="modal-backdrop hidden">
+    <div class="palette-box glass-panel lens-card">
+      <input type="text" id="palette-input" class="palette-input" placeholder="Ketik nama file atau perintah..." />
+      <ul id="palette-list" class="palette-list"></ul>
+    </div>
+  </div>
+
+  <!-- Library ZIP (lokal agar tetap jalan offline) -->
+  <script src="assets/lib/jszip.min.js"></script>
+
+  <!-- Main App Entry (ES Module) -->
+  <script type="module" src="js/app.js"></script>
+
+  <!-- Registrasi Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('SW gagal terdaftar:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
