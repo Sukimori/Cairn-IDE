@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cairn-ide-v1';
+const CACHE_NAME = 'cairn-ide-v2';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -10,6 +10,12 @@ const ASSETS_TO_CACHE = [
   './css/editor.css',
   './css/components.css',
   './js/app.js',
+  './js/ui/extras.js',
+  './css/extras.css',
+  './js/lib/beautify.js',
+  './js/lib/beautify-css.js',
+  './js/lib/beautify-html.js',
+  './assets/lib/jszip.min.js',
   './js/state.js',
   './js/core/storage.js',
   './js/core/file-manager.js',
