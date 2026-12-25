@@ -68,6 +68,12 @@ export async function exportProjectToZip(projectName) {
 
   try {
     const blob = await zip.generateAsync({ type: 'blob' });
+    if (window.CairnNative) {
+      const reader = new FileReader();
+      reader.onload = () => window.CairnNative.postMessage(JSON.stringify({ type: 'save', name: cleanZipName, data: reader.result.split(',')[1] }));
+      reader.readAsDataURL(blob);
+      return;
+    }
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;

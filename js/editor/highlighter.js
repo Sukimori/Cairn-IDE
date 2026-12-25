@@ -51,25 +51,27 @@ export function setEditorValue(content = '') {
   syncHighlight();
 }
 
-export function insertTextAtCursor(text) {
+export function replaceRange(start, end, text, caret = text.length) {
   if (!codeInput) return;
-
-  const start = codeInput.selectionStart;
-  const end = codeInput.selectionEnd;
-  const value = codeInput.value;
-
-  codeInput.value = value.slice(0, start) + text + value.slice(end);
-  const newPos = start + text.length;
-  codeInput.selectionStart = newPos;
-  codeInput.selectionEnd = newPos;
   codeInput.focus();
-
-  handleContentChange();
+  codeInput.setSelectionRange(start, end);
+  const ok = document.execCommand(text ? 'insertText' : 'delete', false, text);
+  if (!ok) {
+    codeInput.setRangeText(text, start, end, 'end');
+    handleContentChange();
+  }
+  codeInput.setSelectionRange(start + caret, start + caret);
 }
 
+export function insertTextAtCursor(text) {
+  if (codeInput) replaceRange(codeInput.selectionStart, codeInput.selectionEnd, text);
+}
+
+let frame = 0;
 function handleContentChange() {
   if (!codeInput) return;
-  syncHighlight();
+  cancelAnimationFrame(frame);
+  frame = requestAnimationFrame(syncHighlight);
   if (state.activeFile) {
     updateFileContent(state.activeFile, codeInput.value);
     scheduleAutoSave();
@@ -86,9 +88,7 @@ function handleKeyDown(e) {
   if (e.key === 'Tab') {
     e.preventDefault();
     const indent = '  ';
-    codeInput.value = value.slice(0, start) + indent + value.slice(end);
-    codeInput.selectionStart = codeInput.selectionEnd = start + indent.length;
-    handleContentChange();
+    replaceRange(start, end, indent);
     return;
   }
 
@@ -107,32 +107,28 @@ function handleKeyDown(e) {
       if (nextChar === '}' || nextChar === ')' || nextChar === ']') {
         const closingIndent = indentMatch ? indentMatch[0] : '';
         const insert = `\n${indent}\n${closingIndent}`;
-        codeInput.value = value.slice(0, start) + insert + value.slice(end);
-        codeInput.selectionStart = codeInput.selectionEnd = start + 1 + indent.length;
-        handleContentChange();
+        replaceRange(start, end, insert, 1 + indent.length);
         return;
       }
     }
 
-    codeInput.value = value.slice(0, start) + '\n' + indent + value.slice(end);
-    codeInput.selectionStart = codeInput.selectionEnd = start + 1 + indent.length;
-    handleContentChange();
-    return;
-  }
-
-  if (AUTO_PAIRS[e.key] && start === end) {
-    const close = AUTO_PAIRS[e.key];
-    e.preventDefault();
-    codeInput.value = value.slice(0, start) + e.key + close + value.slice(end);
-    codeInput.selectionStart = codeInput.selectionEnd = start + 1;
-    handleContentChange();
+    replaceRange(start, end, '\n' + indent);
     return;
   }
 
   if (Object.values(AUTO_PAIRS).includes(e.key) && value[start] === e.key && start === end) {
     e.preventDefault();
     codeInput.selectionStart = codeInput.selectionEnd = start + 1;
+    return;
   }
+
+  if (AUTO_PAIRS[e.key] && start === end) {
+    const close = AUTO_PAIRS[e.key];
+    e.preventDefault();
+    replaceRange(start, end, e.key + close, 1);
+    return;
+  }
+
 }
 
 export function initHighlighter() {

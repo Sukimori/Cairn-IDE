@@ -9,19 +9,25 @@ A simple web-based IDE for writing, editing, and running **HTML**, **CSS**, and 
 - **PWABuilder:** Deploy to GitHub Pages, paste the URL into [pwabuilder.com](https://www.pwabuilder.com/), then select **Android** → **Generate Package**.
 - **Web2App:** Import your GitHub Pages URL or local folder (`index.html`), set `assets/icons/icon-512.png` as the icon, enable **JS / DOM Storage / File Access**, and build.
 
+## Build APK dengan GitHub Actions
+Buka tab **Actions** → **Build APK** → **Run workflow**, lalu unduh artifact **Cairn-APK**.
+
 ## Roadmap
-- [x] Nested file explorer (create, rename, delete files & folders)
+- [x] Nested file explorer
 - [x] Syntax highlighting (HTML, CSS, JS, JSON, Markdown)
-- [x] Live preview with draggable split-view & mini console
-- [x] Auto-save with IndexedDB / localStorage (offline-ready PWA)
-- [x] Load folder from device & export/import `.zip` projects
-- [x] Command palette (`Ctrl+P`) & mobile quick-symbol bar
-- [ ] Liquid Glass + Optical Lens UI (Gray, Pure Milk, Raspberry)
-- [ ] Search and replace text inside the active file
-- [ ] Additional themes and editor font size settings
-- [ ] Automatic code formatting (HTML/CSS/JS)
-- [ ] Direct GitHub repository sync
-- [ ] Basic auto-complete (Emmet & HTML/CSS/JS snippets)
-- [ ] Extended undo/redo history
-- [ ] include ai Helper with ur api
-- [ ] can use extension/plugin vscode
+- [x] Live preview dengan split-view & mini console
+- [x] Auto-save (IndexedDB / localStorage)
+- [x] Impor/ekspor `.zip`
+- [x] Command palette & quick-symbol bar
+- [x] Cari & ganti
+- [x] Format kode (HTML/CSS/JS/JSON)
+- [x] Snippet dengan Tab
+- [x] Tema Raspberry, Gray, Pure Milk & ukuran font
+- [x] Menu pengaturan
+- [x] Build APK lewat GitHub Actions
+- [ ] Efek optical lens yang lebih lengkap
+- [ ] Riwayat undo per file
+- [ ] Buka folder penuh di APK
+- [ ] Sinkronisasi GitHub
+- [ ] AI helper dengan API key sendiri
+- [ ] Ekstensi/plugin VS Code (perlu dikaji)

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cairn-ide-v2';
+const CACHE_NAME = 'cairn-ide-v3';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -57,21 +57,18 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch: ambil dari cache dulu, fallback ke jaringan
+// Fetch: jaringan dulu, cache sebagai cadangan offline
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      return (
-        cached ||
-        fetch(event.request).then((response) => {
-          return caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, response.clone());
-            return response;
-          });
-        })
-      );
-    })
+    fetch(event.request, { cache: 'no-cache' })
+      .then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });

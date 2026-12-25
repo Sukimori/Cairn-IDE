@@ -85,6 +85,9 @@ function prefs(change = {}) {
   try { localStorage.setItem('cairn-prefs', JSON.stringify(p)); } catch {}
   document.documentElement.dataset.theme = p.theme;
   document.documentElement.style.setProperty('--code-size', p.size + 'px');
+  const color = p.theme === 'milk' ? '#f7f5f2' : '#1e1f24';
+  $('meta[name="theme-color"]').content = color;
+  window.CairnNative?.postMessage(JSON.stringify({ type: 'theme', color, light: p.theme === 'milk' }));
   return p;
 }
 
@@ -95,8 +98,6 @@ export function initExtras() {
     <div class="tool-row">
       <button data-act="undo" title="Undo">↶</button><button data-act="redo" title="Redo">↷</button>
       <button data-act="find">Cari</button><button data-act="format">Format</button>
-      <button data-act="smaller">A−</button><button data-act="bigger">A+</button>
-      <select id="theme-select" aria-label="Tema"><option value="raspberry">Raspberry</option><option value="gray">Gray</option><option value="milk">Pure Milk</option></select>
     </div>
     <div id="find-bar" class="tool-row" hidden>
       <input id="find-q" placeholder="Cari"><input id="find-r" placeholder="Ganti dengan">
@@ -104,15 +105,27 @@ export function initExtras() {
       <button data-act="prev">↑</button><button data-act="next">↓</button>
       <button data-act="one">Ganti</button><button data-act="all">Semua</button><button data-act="close">×</button>
     </div>`);
+  document.body.insertAdjacentHTML('beforeend', `
+    <div id="settings" class="modal-backdrop hidden"><div class="settings-box glass-panel">
+      <h3>Pengaturan</h3>
+      <label>Tema <select id="theme-select"><option value="raspberry">Raspberry</option><option value="gray">Gray</option><option value="milk">Pure Milk</option></select></label>
+      <label>Ukuran font <span><button data-size="-1">A−</button> <output id="size-out"></output> <button data-size="1">A+</button></span></label>
+      <button data-close>Tutup</button>
+    </div></div>`);
+  $('#btn-run-preview').insertAdjacentHTML('beforebegin', '<button id="btn-settings" class="icon-btn lens-btn" title="Pengaturan">⚙</button>');
+  const modal = $('#settings');
+  $('#btn-settings').addEventListener('click', () => { $('#size-out').textContent = prefs().size; modal.classList.remove('hidden'); });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal || 'close' in e.target.dataset) modal.classList.add('hidden');
+    if (e.target.dataset.size) $('#size-out').textContent = prefs({ size: prefs().size + Number(e.target.dataset.size) }).size;
+  });
   const openFind = () => { $('#find-bar').hidden = false; $('#find-q').select(); };
   const closeFind = () => { $('#find-bar').hidden = true; input.focus(); };
   const acts = {
     undo: () => { input.focus(); document.execCommand('undo'); },
     redo: () => { input.focus(); document.execCommand('redo'); },
     find: openFind, close: closeFind, format,
-    prev: () => find(-1), next: () => find(1), one: replaceOne, all: replaceAll,
-    smaller: () => prefs({ size: prefs().size - 1 }),
-    bigger: () => prefs({ size: prefs().size + 1 })
+    prev: () => find(-1), next: () => find(1), one: replaceOne, all: replaceAll
   };
   $('.editor-pane').addEventListener('click', (e) => acts[e.target.dataset.act]?.());
   $('#theme-select').value = prefs().theme;

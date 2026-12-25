@@ -36,3 +36,7 @@ button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 :root[data-theme="milk"] .accent-btn { color: #fff; }
 :root[data-theme="milk"] .line-numbers { background: rgba(30,31,36,.04); }
 :root[data-theme="milk"] :is(.tok-string, .tok-type, .tok-number) { color: #8a2a4b; }
+
+.settings-box { width: min(340px, 90vw); padding: 18px; display: grid; gap: 14px; align-self: center; border-radius: var(--radius-lg); }
+.settings-box label { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.settings-box button, .settings-box select { font: inherit; color: var(--c-milk-90); background: var(--c-gray-800); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 8px 12px; }
