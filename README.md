@@ -23,3 +23,5 @@ A simple web-based IDE for writing, editing, and running **HTML**, **CSS**, and 
 - [ ] Direct GitHub repository sync
 - [ ] Basic auto-complete (Emmet & HTML/CSS/JS snippets)
 - [ ] Extended undo/redo history
+- [ ] include ai Helper with ur api
+- [ ] can use extension/plugin vscode
