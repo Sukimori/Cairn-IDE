@@ -1,1 +1,181 @@
+/* === Container Utama Editor === */
+.editor-container {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  user-select: text;
+}
 
+/* === Nomor Baris (Gutter) === */
+.line-numbers {
+  width: 48px;
+  flex-shrink: 0;
+  padding: 14px 10px 48px 6px;
+  text-align: right;
+  font-family: var(--font-code);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--c-gray-500);
+  background: rgba(16, 17, 21, 0.35);
+  border-right: 1px solid var(--c-milk-08);
+  overflow: hidden;
+  user-select: none;
+  white-space: pre;
+  font-variant-numeric: tabular-nums;
+}
+
+/* === Panggung Sinkronisasi Lapisan Kode === */
+.code-stage {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Kedua lapisan wajib memiliki font, padding, line-height, dan tab-size IDENTIK */
+.highlight-layer,
+.code-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 14px 16px 48px 14px;
+  font-family: var(--font-code);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  tab-size: 2;
+  white-space: pre;
+  word-wrap: normal;
+  overflow: auto;
+  border: none;
+  outline: none;
+  box-sizing: border-box;
+  letter-spacing: 0;
+}
+
+/* Lapisan Visual (di bawah) yang menampilkan warna syntax */
+.highlight-layer {
+  z-index: 1;
+  color: var(--c-milk-90);
+  background: transparent;
+  pointer-events: none;
+}
+
+.highlight-layer code {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  background: transparent;
+  padding: 0;
+}
+
+/* Lapisan Input (di atas) transparan tapi kursor Raspberry terlihat jelas */
+.code-input {
+  z-index: 2;
+  color: transparent;
+  background: transparent;
+  caret-color: var(--c-raspberry-400);
+  resize: none;
+  -webkit-text-fill-color: transparent;
+}
+
+.code-input::placeholder {
+  color: var(--c-gray-500);
+  -webkit-text-fill-color: var(--c-gray-500);
+}
+
+.code-input::selection {
+  background: var(--c-raspberry-30);
+  color: transparent;
+}
+
+/* === Penataan Warna Syntax Highlighting (Gray, Pure Milk, Raspberry) === */
+/* Komentar: Gray lembut agar tidak mengganggu fokus */
+.tok-comment {
+  color: var(--c-gray-500);
+  font-style: italic;
+}
+
+/* Keyword (const, let, function, return, if, import, dll.): Raspberry cerah */
+.tok-keyword {
+  color: var(--c-raspberry-400);
+  font-weight: 600;
+}
+
+/* Tag HTML & Selektor CSS: Raspberry utama */
+.tok-tag {
+  color: var(--c-raspberry-500);
+}
+
+/* Atribut HTML / Properti CSS: Pure Milk lembut */
+.tok-attr {
+  color: var(--c-milk-90);
+}
+
+/* String / Teks dalam tanda kutip: Pure Milk sedikit hangat */
+.tok-string {
+  color: #e6dce0;
+}
+
+/* Angka & Boolean (true, false, null): Raspberry terang */
+.tok-number {
+  color: #ff8fb0;
+}
+
+/* Nama Fungsi / Method: Pure Milk terang */
+.tok-function {
+  color: var(--c-milk-100);
+  font-weight: 500;
+}
+
+/* Operator & Tanda Baca ({ } ( ) ; = : ,): Gray terang */
+.tok-punct,
+.tok-operator {
+  color: var(--c-gray-300);
+}
+
+/* Warna khusus tipe file di tab / explorer */
+.tok-type {
+  color: #f7c6d4;
+}
+
+/* === Styling Baris Log di Mini Console === */
+.log-entry {
+  padding: 2px 0;
+  border-bottom: 1px solid var(--c-milk-04);
+  word-break: break-word;
+}
+
+.log-info {
+  color: var(--c-milk-90);
+}
+
+.log-warn {
+  color: #ffd180;
+}
+
+.log-error {
+  color: var(--c-raspberry-400);
+  background: var(--c-raspberry-08);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* === Responsif Mobile (HP / APK) === */
+@media (max-width: 768px) {
+  .line-numbers {
+    width: 38px;
+    padding: 12px 6px 64px 4px;
+    font-size: 0.82rem;
+  }
+
+  .highlight-layer,
+  .code-input {
+    padding: 12px 12px 64px 10px;
+    font-size: 0.82rem; /* Pas dibaca di layar HP tanpa zoom paksa */
+  }
+}
