@@ -16,7 +16,7 @@ A simple web-based IDE for writing, editing, and running **HTML**, **CSS**, and 
 - [x] Auto-save with IndexedDB / localStorage (offline-ready PWA)
 - [x] Load folder from device & export/import `.zip` projects
 - [x] Command palette (`Ctrl+P`) & mobile quick-symbol bar
-- [x] Liquid Glass + Optical Lens UI (Gray, Pure Milk, Raspberry)
+- [ ] Liquid Glass + Optical Lens UI (Gray, Pure Milk, Raspberry)
 - [ ] Search and replace text inside the active file
 - [ ] Additional themes and editor font size settings
 - [ ] Automatic code formatting (HTML/CSS/JS)
