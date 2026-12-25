@@ -1,0 +1,26 @@
+{
+  "name": "Cairn — Liquid Glass IDE",
+  "short_name": "Cairn",
+  "description": "Editor kode HTML5, CSS3, dan JS bergaya VS Code dengan tema Liquid Glass + Lens.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1e1f24",
+  "theme_color": "#1e1f24",
+  "categories": ["development", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
