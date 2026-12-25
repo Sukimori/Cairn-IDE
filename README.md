@@ -2,7 +2,7 @@
 
 A simple web-based IDE for writing, editing, and running **HTML**, **CSS**, and **JavaScript** directly in the browser or on Android (APK/PWA).
 
-**Live Demo:** [Try Cairn here](https://Sukimori.github.io/cairn-ide/)
+**Live Demo:** [Try Cairn here](https://sukimori.github.io/Cairn-IDE/)
 
 ## Build as an Android APK
 
