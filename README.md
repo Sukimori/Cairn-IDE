@@ -2,19 +2,12 @@
 
 A simple web-based IDE for writing, editing, and running **HTML**, **CSS**, and **JavaScript** directly in the browser or on Android (APK/PWA).
 
+**Live Demo:** [Try Cairn here](https://Sukimori.github.io/cairn-ide/)
+
 ## Build as an Android APK
 
-### 1. Via PWABuilder (Recommended)
-1. Upload all **Cairn** files to a GitHub repository and enable **GitHub Pages**.
-2. Open [pwabuilder.com](https://www.pwabuilder.com/) and enter your GitHub Pages URL.
-3. Click **Package for Stores** → select **Android**.
-4. Set the app name (`Cairn`) and package ID (e.g., `com.cairn.ide`), then click **Generate Package** to download the `.apk`.
-
-### 2. Via Web2App / Website 2 APK Builder
-1. Use your GitHub Pages URL or load the local project folder (`index.html` as the entry point).
-2. Set the app icon using `assets/icons/icon-512.png`.
-3. Make sure **JavaScript**, **DOM Storage**, and **File Access** are enabled.
-4. Click **Build** to generate the `.apk`.
+- **PWABuilder:** Deploy to GitHub Pages, paste the URL into [pwabuilder.com](https://www.pwabuilder.com/), then select **Android** → **Generate Package**.
+- **Web2App:** Import your GitHub Pages URL or local folder (`index.html`), set `assets/icons/icon-512.png` as the icon, enable **JS / DOM Storage / File Access**, and build.
 
 ## Roadmap
 - [x] Nested file explorer (create, rename, delete files & folders)
