@@ -9,6 +9,7 @@ import { initTabs, renderTabs } from './ui/tabs.js';
 import { initLensFX } from './ui/lens-fx.js';
 import { initMobileBar } from './ui/mobile-bar.js';
 import { initSplitter } from './ui/splitter.js';
+import { initExtras } from './ui/extras.js';
 import { initCommandPalette } from './ui/command-palette.js';
 
 function syncEditorFromState() {
@@ -56,6 +57,7 @@ async function bootstrap() {
   initMobileBar();
   initSplitter();
   initCommandPalette();
+  initExtras();
   initSidebarToggle();
   initGlobalShortcuts();
 
