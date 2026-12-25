@@ -1,0 +1,38 @@
+/* Kelancaran: blur beranimasi adalah beban GPU terbesar di HP */
+.orb { animation: none; will-change: auto; }
+@media (max-width: 768px) {
+  .orb { display: none; }
+  :root { --glass-blur: none; --glass-blur-sm: none; --glass-bg: rgba(30,31,36,.96); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.tabs-bar, .file-tree, .console-output { overscroll-behavior: contain; }
+
+.line-numbers, .highlight-layer, .code-input { font-size: var(--code-size, 14px); }
+
+.tool-row { display: flex; gap: 6px; padding: 4px 8px; align-items: center; overflow-x: auto; flex-shrink: 0; }
+.tool-row[hidden] { display: none; }
+.tool-row button, .tool-row select, .tool-row input {
+  font: 13px var(--font-ui); color: var(--c-milk-90); background: var(--glass-inset-bg);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 5px 10px; flex-shrink: 0;
+}
+.tool-row input { width: 130px; }
+.tool-row option { background: var(--c-gray-800); }
+.tool-row button:active { transform: scale(.95); }
+#find-count { font-size: 12px; color: var(--c-gray-300); white-space: nowrap; }
+
+:root[data-theme="gray"] {
+  --c-raspberry-500: #8d93a5; --c-raspberry-400: #b4bac9; --c-raspberry-600: #696f80;
+  --c-raspberry-30: rgba(141,147,165,.35); --c-raspberry-16: rgba(141,147,165,.18);
+}
+:root[data-theme="milk"] {
+  --c-gray-950: #e9e5df; --c-gray-900: #f7f5f2; --c-gray-800: #fff; --c-gray-700: #ddd8d1; --c-gray-300: #555967;
+  --c-milk-100: #17181c; --c-milk-90: #24262c; --c-milk-70: #4a4d57;
+  --c-milk-25: rgba(30,31,36,.25); --c-milk-14: rgba(30,31,36,.14); --c-milk-08: rgba(30,31,36,.08); --c-milk-04: rgba(30,31,36,.04);
+  --glass-bg: rgba(255,255,255,.9); --glass-surface-bg: rgba(255,255,255,.92);
+  --glass-inset-bg: rgba(30,31,36,.05); --glass-border: rgba(30,31,36,.14);
+}
+:root[data-theme="milk"] .orb { display: none; }
+:root[data-theme="milk"] .accent-btn { color: #fff; }
+:root[data-theme="milk"] .line-numbers { background: rgba(30,31,36,.04); }
+:root[data-theme="milk"] :is(.tok-string, .tok-type, .tok-number) { color: #8a2a4b; }
